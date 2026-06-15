@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub PR Commit Picker",
+  "version": "1.0.0",
+  "description": "Au focus d'une zone de commentaire d'une PR GitHub, affiche un panneau des commits de la PR ; un clic insère le lien markdown dans l'input. Clic droit sur une PR : VOIR DIFF / COPY DIFF.",
+  "host_permissions": ["https://github.com/*"],
+  "permissions": ["clipboardWrite", "contextMenus", "offscreen", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

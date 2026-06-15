@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompts Paste",
+  "version": "1.0.0",
+  "description": "Clic droit dans le chat de ChatGPT/Claude/Gemini/Perplexity : un panneau de prompts à insérer, géré directement (ajout/édition/suppression).",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*"
+      ],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
